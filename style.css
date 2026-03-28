@@ -1,0 +1,269 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Montserrat", sans-serif;
+  background: linear-gradient(to right, #d4f0f6, #e9f8fa);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* CONTAINER */
+.container {
+  width: 90%;
+  max-width: 1200px;
+  height: 85vh;
+  background: linear-gradient(135deg, #ffffff 0%, #e8f9f8 100%);
+  border-radius: 20px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05); /* Thêm đổ bóng nhẹ cho frame */
+}
+
+/* SIDEBAR */
+.sidebar {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 80px;
+  height: 100%;
+  background: linear-gradient(to bottom, #7ce2ea, #a4f2cd);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 0;
+  z-index: 5;
+}
+
+.search-icon {
+  cursor: pointer;
+  margin-bottom: auto;
+}
+
+.sidebar-text {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  color: white;
+  letter-spacing: 5px;
+  font-size: 14px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 80px;
+}
+
+.sidebar-text .spacer {
+  height: 80px; /* Khoảng cách giữa 2 chữ */
+}
+
+/* FLOATING PLUS BUTTON */
+.floating-plus {
+  position: absolute;
+  bottom: 30px;
+  right: 55px; /* Đặt đè lên ranh giới sidebar */
+  width: 50px;
+  height: 50px;
+  background: #65e3ef;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 30px;
+  font-weight: 300;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(101, 227, 239, 0.4);
+  z-index: 10;
+}
+
+/* HEADER */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30px 60px;
+  width: calc(100% - 80px); /* Trừ đi width của sidebar */
+}
+
+.logo {
+  width: 100px;
+  object-fit: contain;
+}
+
+.nav {
+  display: flex;
+  gap: 40px;
+}
+
+.nav a {
+  text-decoration: none;
+  color: #555;
+  letter-spacing: 2px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.nav .active {
+  font-weight: 700;
+  color: #000;
+}
+
+.login {
+  padding: 10px 25px;
+  border: none;
+  border-radius: 6px;
+  background: linear-gradient(to right, #7ce2ea, #a4f2cd);
+  color: white;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 600;
+  letter-spacing: 1px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(124, 226, 234, 0.3);
+}
+
+/* MAIN CONTENT */
+.main-content {
+  display: flex;
+  padding: 0 80px;
+  position: relative;
+  height: calc(100% - 200px);
+}
+
+/* TEXT AREA (LEFT) */
+.left {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-left: 20px;
+  z-index: 2;
+  position: absolute;
+  top: 15%;
+}
+
+.left h2 {
+  font-family: "Syncopate", sans-serif;
+  font-size: 26px;
+  font-weight: 600;
+  color: #111;
+  margin-bottom: 15px;
+}
+
+.left h3 {
+  font-family: "Montserrat", sans-serif;
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: 4px;
+  color: #111;
+}
+
+.left h1 {
+  /* Dùng font mononspace để tạo hiệu ứng khối giống thiết kế */
+  font-family: "Courier New", Courier, monospace;
+  font-size: 70px;
+  letter-spacing: 8px;
+  margin: 15px 0 40px 0;
+  color: #000;
+}
+
+/* BUTTON ORDER NOW */
+.order {
+  padding: 15px 30px;
+  background: linear-gradient(to right, #80e2eb, #9be8ed);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 700;
+  letter-spacing: 2px;
+  font-size: 14px;
+  cursor: pointer;
+  width: max-content;
+  box-shadow: 0 8px 15px rgba(128, 226, 235, 0.4);
+  transition: transform 0.2s;
+}
+
+.order:hover {
+  transform: translateY(-2px);
+}
+
+/* IMAGE AREA (RIGHT) */
+.right {
+  position: absolute;
+  top: 30%;
+  right: 250px;
+  transform: translateY(-50%);
+  z-index: 3;
+}
+
+.right img {
+  width: 400px; /* Tuỳ chỉnh lại tuỳ vào kích thước ảnh giày thực tế của bạn */
+  filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.15));
+}
+
+/* WATERMARK MECA */
+.meca {
+  position: absolute;
+  right: 180px;
+  bottom: 120px;
+  font-family: "Cinzel", serif; /* Font có chân giống thiết kế */
+  font-size: 110px;
+  color: #69d6df;
+  opacity: 0.3; /* Độ mờ vừa phải */
+  z-index: 1;
+}
+
+/* SUBTEXT */
+.subtext {
+  position: absolute;
+  right: 220px;
+  bottom: 60px;
+  text-align: center;
+  color: #666;
+  font-size: 13px;
+  line-height: 1.6;
+  z-index: 2;
+}
+
+/* BOTTOM NAV */
+.bottom-nav {
+  position: absolute;
+  bottom: 30px;
+  width: calc(100% - 80px); /* Bỏ qua sidebar */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 80px;
+  color: #666;
+  font-weight: 500;
+  font-size: 14px;
+  z-index: 2;
+}
+
+.nav-btn {
+  cursor: pointer;
+}
+
+/* DOTS */
+.dots {
+  display: flex;
+  gap: 10px;
+}
+
+.dots span {
+  width: 8px;
+  height: 8px;
+  background: #d1d1d1;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.dots .active-dot {
+  background: #a4a4a4;
+}
